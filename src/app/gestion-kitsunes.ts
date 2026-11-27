@@ -36,6 +36,8 @@ export class GestionKitsunes {
     enRepos: true, victoires: 9, boost: true,
   },
 ]);
+
+public kistunes$= this.kitsunes.asReadonly();
 }
 
 export interface Kitsune {
