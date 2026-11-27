@@ -1,1 +1,14 @@
-<p>bataille works!</p>
+<h1>Bataille</h1>
+<p>Choisis deux kitsune disponibles.</p>
+
+@for (k of disponibles(); track k.nom) {
+  <button (click)="choisir(k.nom)" [class.selectionne]="estChoisi(k.nom)">
+    {{ k.nom }}
+  </button>
+}
+
+<br />
+<button (click)="combattre()" [disabled]="!peutCombattre()">Combat !</button>
+@if (resultat() !== '') {
+  <p>{{ resultat() }}</p>
+}

@@ -1,0 +1,27 @@
+form {
+  width: 400px;
+  margin: 20px auto;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+ul {
+  color: red;
+  list-style: none;
+}
+
+button {
+  margin-top: 16px;
+  padding: 8px 16px;
+}

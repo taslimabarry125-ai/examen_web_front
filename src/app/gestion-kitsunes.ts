@@ -44,6 +44,29 @@ public booster(nom: string): void {
   );
 }
 
+public nomExiste(nom: string): boolean {
+  const cible = nom.trim().toLowerCase();
+  return this.kitsunes().some(k => k.nom.trim().toLowerCase() === cible);
+}
+
+public ajouter(nom: string, description: string, pv: number, force: number, vitesse: number): void {
+  this.kitsunes.update(liste => [
+    ...liste,
+    { nom: nom.trim(), description, pv, force, vitesse, enRepos: false, victoires: 0, boost: false },
+  ]);
+}
+
+public setRepos(nom: string, valeur: boolean): void {
+  this.kitsunes.update(liste =>
+    liste.map(k => k.nom === nom ? { ...k, enRepos: valeur } : k)
+  );
+}
+
+public retirerBoost(nom: string): void {
+  this.kitsunes.update(liste =>
+    liste.map(k => k.nom === nom ? { ...k, boost: false } : k)
+  );
+}
 }
 
 export interface Kitsune {
