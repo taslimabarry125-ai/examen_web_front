@@ -1,1 +1,5 @@
-<p>liste-kitsunes works!</p>
+<ul>
+    @for (kitsune of kistunesaffichees();track kitsune.nom){
+        <li [class.boost]="kitsune.boost"> nom : {{kitsune.nom}} , etat : {{kitsune.enRepos ? 'en repos':'pas en repos'}}</li>
+    }
+</ul>

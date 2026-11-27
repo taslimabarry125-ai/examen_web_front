@@ -1,0 +1,15 @@
+nav{
+    background-color: blue;
+}
+ul {
+    display: flex;
+    justify-content: space-around;
+    list-style-type: none;
+}
+
+a{
+    color: white;
+}
+.active {
+    color: yellow;
+}
