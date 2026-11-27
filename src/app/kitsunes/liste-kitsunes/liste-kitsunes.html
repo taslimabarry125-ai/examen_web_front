@@ -1,5 +1,7 @@
 <ul>
     @for (kitsune of kistunesaffichees();track kitsune.nom){
-        <li [class.boost]="kitsune.boost"> nom : {{kitsune.nom}} , etat : {{kitsune.enRepos ? 'en repos':'pas en repos'}}</li>
+        <li [class.boost]="kitsune.boost"> 
+            <a [routerLink]="['/kitsunes', kitsune.nom]">nom : {{kitsune.nom}} , etat : {{kitsune.enRepos ? 'en repos':'Disponible'}}</a>
+        </li>
     }
 </ul>

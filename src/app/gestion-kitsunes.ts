@@ -38,6 +38,12 @@ export class GestionKitsunes {
 ]);
 
 public kistunes$= this.kitsunes.asReadonly();
+public booster(nom: string): void {
+  this.kitsunes.update(liste =>
+    liste.map(k => k.nom === nom ? { ...k, boost: true } : k)
+  );
+}
+
 }
 
 export interface Kitsune {

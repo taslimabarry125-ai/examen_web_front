@@ -1,0 +1,19 @@
+@if (kitsune(); as k) {
+  <h1>{{ k.nom }}</h1>
+  <p>{{ k.description }}</p>
+  <ul>
+    <li>PV : {{ k.pv }}</li>
+    <li>Force : {{ k.force }}</li>
+    <li>Vitesse : {{ k.vitesse }}</li>
+    <li>État : {{ k.enRepos ? 'En repos' : 'Disponible' }}</li>
+    <li>Victoires : {{ k.victoires }}</li>
+    <li>Boost : {{ k.boost ? 'Actif' : 'Inactif' }}</li>
+  </ul>
+  <button (click)="tenterBoost()" [disabled]="k.boost || echecs() >= essaisMax">
+  Tenter le boost
+  </button>
+
+    @if (!k.boost && echecs() > 0) {
+        <p>Échecs : {{ messageEchecs() }}</p>
+    }
+}
