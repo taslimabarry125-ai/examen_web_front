@@ -9,6 +9,11 @@
 
 <br />
 <button (click)="combattre()" [disabled]="!peutCombattre()">Combat !</button>
+
+@if (enCours()) {
+  <p>Combat en cours...</p>
+}
+
 @if (resultat() !== '') {
   <p>{{ resultat() }}</p>
 }

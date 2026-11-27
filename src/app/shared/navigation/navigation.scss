@@ -1,15 +1,28 @@
-nav{
-    background-color: blue;
-}
-ul {
-    display: flex;
-    justify-content: space-around;
-    list-style-type: none;
+nav {
+  background-color: var(--encre);
+  border-bottom: 3px solid var(--rouge);
 }
 
-a{
-    color: white;
+ul {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  list-style-type: none;
+  margin: 0;
+  padding: 12px;
 }
+
+a {
+  color: var(--papier);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
 .active {
-    color: yellow;
+  border-bottom: 2px solid var(--rouge);
+  padding-bottom: 2px;
 }

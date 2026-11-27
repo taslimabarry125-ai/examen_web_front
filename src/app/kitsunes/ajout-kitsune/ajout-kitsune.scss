@@ -1,27 +1,29 @@
 form {
-  width: 400px;
+  max-width: 400px;
   margin: 20px auto;
 }
 
 label {
   display: block;
   margin-top: 12px;
-  font-weight: bold;
 }
 
 input,
 textarea {
   width: 100%;
   padding: 6px;
-  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: #fbf8f1;
+  border: 1px solid var(--encre);
 }
 
 ul {
-  color: red;
+  color: var(--rouge);
   list-style: none;
+  padding: 0;
 }
 
 button {
   margin-top: 16px;
-  padding: 8px 16px;
 }

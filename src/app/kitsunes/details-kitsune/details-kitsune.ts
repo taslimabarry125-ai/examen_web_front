@@ -24,7 +24,7 @@ export class DetailsKitsune implements OnInit{
   protected echecs = signal(0);
 
   protected messageEchecs = computed(
-  () => `Échecs : ${this.echecs()} / ${this.essaisMax}`
+  () => `${this.echecs()} / ${this.essaisMax}`
 );
 
   protected tenterBoost(): void {

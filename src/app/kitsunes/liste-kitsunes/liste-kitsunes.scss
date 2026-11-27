@@ -1,7 +1,26 @@
-.boost{
-    background-color: lightblue;
-    font-weight: bold;
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
-a{
-    color: black;
+
+li {
+  border-bottom: 1px solid var(--gris);
+}
+
+a {
+  display: block;
+  padding: 10px 8px;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+a:hover {
+  background-color: var(--clair);
+}
+
+.boost {
+  border-left: 6px solid var(--rouge);
+  background-color: var(--clair);
+  font-weight: bold;
 }

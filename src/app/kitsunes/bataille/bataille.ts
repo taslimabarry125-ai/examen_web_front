@@ -1,7 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { GestionKitsunes } from '../../gestion-kitsunes';
 
-
 @Component({
   selector: 'app-bataille',
   imports: [],
@@ -84,8 +83,9 @@ export class Bataille {
     const gagnant = pv1 > 0 ? k1 : k2;
     const perdant = pv1 > 0 ? k2 : k1;
 
-    // Pendant le combat :  bouton désactivé
+    // Pendant le combat : message affiché, bouton désactivé, ancien résultat effacé
     this.enCours.set(true);
+    this.resultat.set('');
 
     // Après 3 secondes : résultat et remise en ordre
     setTimeout(() => {

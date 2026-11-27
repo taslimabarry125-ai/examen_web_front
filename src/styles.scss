@@ -1,1 +1,57 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --papier: #f3eee3;
+  --encre: #2a2623;
+  --rouge: #b3402a;
+  --gris: #8a8178;
+  --clair: #e8e1d3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--papier);
+  color: var(--encre);
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.5;
+}
+
+
+router-outlet + * {
+  display: block;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h1 {
+  font-weight: normal;
+  font-size: 2rem;
+  border-bottom: 2px solid var(--rouge);
+  padding-bottom: 8px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 8px 16px;
+  background-color: var(--papier);
+  color: var(--encre);
+  border: 2px solid var(--encre);
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--encre);
+  color: var(--papier);
+}
+
+button:disabled {
+  background-color: var(--papier);
+  color: var(--gris);
+  border-color: var(--gris);
+  cursor: not-allowed;
+}
