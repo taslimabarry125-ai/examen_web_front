@@ -1,59 +1,41 @@
-# KitsunesBattle
+# Kitsunes Battle : retour sur l'épreuve
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.13.
+## Ce que j'ai fait
 
-## Development server
+Une application Angular avec quatre pages : la liste des kitsune, le détail d'un kitsune (avec le bouton de boost), l'ajout par formulaire et la bataille. Une barre de navigation reste fixe en haut de toutes les pages.
 
-To start a local development server, run:
+## Mes choix
 
-```bash
-ng serve
-```
+**Un seul service pour les données.** Tous les kitsune sont dans `GestionKitsunes`, dans un signal privé. Les composants lisent une version en lecture seule (`asReadonly`) et passent par les méthodes du service pour modifier quoi que ce soit (`booster`, `ajouter`, `setRepos`, `retirerBoost`). Comme ça, une seule classe décide comment les données changent.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+**Des copies locales pour le combat.** Pendant la bataille, je travaille sur `pv1` et `pv2`, des variables locales, et jamais sur les PV du service. Le sujet demande de remettre les PV à leur valeur initiale : ici il n'y a rien à remettre, puisque les vrais PV n'ont pas bougé.
 
-## Code scaffolding
+**Un booléen `enCours`.** Il sert à trois choses : afficher « Combat en cours... », désactiver le bouton « Combat ! » et ignorer les clics sur les kitsune pendant l'attente.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+**Deux `setTimeout`.** Le premier attend 3 secondes avant d'afficher le gagnant. Le second, à l'intérieur du premier, met fin au repos du perdant une minute plus tard. J'ai mis les durées dans deux constantes pour pouvoir les raccourcir pendant les tests.
 
-```bash
-ng generate component component-name
-```
+**Le boost est retiré aux deux combattants.** Le sujet dit que les kitsune avec boost passent à `false` : j'ai choisi de l'appliquer aux deux participants du combat.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+**Le style passe par des variables CSS.** Cinq couleurs sont définies une fois dans `:root`, et tout le site les utilise. Pour changer l'ambiance, il suffit de modifier ces cinq lignes. J'ai voulu un style sobre (fond crème, texte foncé, un seul accent rouge) sans effets.
 
-```bash
-ng generate --help
-```
+**Pour le formulaire,** j'ai suivi le cours (Signal Forms avec `[formRoot]` et `[formField]`). Le seul ajout est une validation personnalisée pour refuser un nom déjà pris, sans tenir compte des majuscules.
 
-## Building
+## Les difficultés
 
-To build the project run:
+**Le résultat qui ne se mettait pas à jour.** Après plusieurs combats, le texte du gagnant semblait ne pas changer. En fait, si le même kitsune gagne deux fois, le texte est identique et l'écran n'a aucune raison de bouger. De plus, l'ancien résultat restait affiché pendant le combat suivant. J'ai résolu cela en vidant le résultat au début de chaque combat. En vérifiant mon dépôt, j'ai aussi vu qu'il me manquait le message « Combat en cours... » dans le HTML.
 
-```bash
-ng build
-```
+**Comprendre un résultat de combat.** Au début, je pensais que Kaede gagnait contre Sora grâce à un boost qu'il n'avait pas. En réalité, c'était Sora le kitsune boosté. J'ai appris à regarder les valeurs réelles avec `console.log` avant de chercher un bug dans le code. Le calcul était juste : ce qui compte, c'est le nombre de coups dont chacun a besoin, la vitesse ne décidant que de qui frappe en premier.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+**Le boost qui disparaît.** Les données sont en mémoire : un rechargement de la page remet tout à zéro, boost compris. Il faut naviguer avec les liens de l'application pour garder l'état.
 
-## Running unit tests
+**Afficher un signal dans la console.** Un `console.log(this.resultat)` sans parenthèses affiche la fonction du signal, pas sa valeur. Il faut écrire `this.resultat()`.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+**Des petits oublis en relisant.** Le message d'échecs du boost s'affichait avec « Échecs : » en double, et la page « introuvable » contenait encore le texte généré par défaut. Je les ai corrigés à la fin.
 
-```bash
-ng test
-```
+## Ce que j'ai retenu
 
-## Running end-to-end tests
+Je découvre les frameworks JavaScript, et cette épreuve m'a surtout appris à raisonner avec les signaux : une valeur change, l'écran suit, et si l'écran ne bouge pas c'est que la valeur est identique ou que je ne lis pas le bon signal. J'ai aussi vu l'intérêt de tester par petites étapes (calcul du gagnant, puis attente, puis fin du combat) plutôt que tout écrire d'un coup.
 
-For end-to-end (e2e) testing, run:
+## Outils utilisés
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+J'ai utilisé un assistant IA pour des explications et pour déboguer, et j'ai relu et testé le code moi-même. Je me suis appuyé sur le cours pour les notions utilisées.
